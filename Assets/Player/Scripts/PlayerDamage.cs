@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerDamage : MonoBehaviour
 {
-    [SerializeField] PlayerDataSO playerData;    
+    [SerializeField] PlayerDataSO playerData;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,6 +16,7 @@ public class PlayerDamage : MonoBehaviour
         {
             BulletMovement bullet = collision.GetComponent<BulletMovement>();
             playerData.UpdateHealth(playerData.currentHealth - bullet.getDamage());
+            playerData.resetShotDelay();
         }
     }
 }

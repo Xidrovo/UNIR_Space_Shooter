@@ -1391,7 +1391,7 @@ Transform:
   m_GameObject: {fileID: 1951533776}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.1189, y: -0.95517, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1596,6 +1596,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 4768273882648756559, guid: 41d38ccd79b3a914098896248139fff3, type: 3}
+      propertyPath: playerData
+      value: 
+      objectReference: {fileID: 11400000, guid: d85da45fc66ccdd45bdddbb6909f8172, type: 2}
     - target: {fileID: 4768273882648756559, guid: 41d38ccd79b3a914098896248139fff3, type: 3}
       propertyPath: shootDelay
       value: 0.4

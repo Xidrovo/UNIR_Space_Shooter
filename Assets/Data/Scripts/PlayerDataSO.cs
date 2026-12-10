@@ -8,6 +8,9 @@ public class PlayerDataSO : ScriptableObject
     public float currentHealth = 100f;
     private bool isDead = false;
 
+    private float shotDelay = 0.5f;
+    private float baseShotDelay = 0.5f;
+
     public event Action<float> OnHealthChanged;
     public event Action OnPlayerDied;
 
@@ -29,5 +32,20 @@ public class PlayerDataSO : ScriptableObject
     {
         isDead = false;
         UpdateHealth(maxHealth);
+    }
+
+    public void setShotDelay(float newDelay)
+    {
+        shotDelay = Mathf.Max(0.1f, newDelay);
+    }
+
+    public float getShotDelay()
+    {
+        return shotDelay;
+    }
+
+    public void resetShotDelay()
+    {
+        shotDelay = baseShotDelay;
     }
 }

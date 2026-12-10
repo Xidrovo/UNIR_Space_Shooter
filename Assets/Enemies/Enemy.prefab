@@ -143,7 +143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   health: 1
-  damage: 1
+  damage: 10
 --- !u!114 &1966648859274411359
 MonoBehaviour:
   m_ObjectHideFlags: 0

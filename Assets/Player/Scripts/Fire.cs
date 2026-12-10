@@ -4,8 +4,8 @@ using System.Collections;
 public class Fire : MonoBehaviour
 {
     [SerializeField] GameObject BulletPrefab;
+    [SerializeField] PlayerDataSO playerData;
     private bool canShoot = true;
-    [SerializeField] private float shootDelay = 0.5f;
 
     public void shoot(Vector2 spawnPosition)
     {
@@ -20,7 +20,7 @@ public class Fire : MonoBehaviour
 
     private IEnumerator FireRoutine()
     {
-        yield return new WaitForSeconds(shootDelay);
+        yield return new WaitForSeconds(playerData.getShotDelay());
         canShoot = true;
     }
 }
