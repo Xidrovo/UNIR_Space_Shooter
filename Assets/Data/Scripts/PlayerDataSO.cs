@@ -11,7 +11,10 @@ public class PlayerDataSO : ScriptableObject
     private float shotDelay = 0.5f;
     private float baseShotDelay = 0.5f;
 
+    private int score = 0;
+
     public event Action<float> OnHealthChanged;
+    public event Action<int> OnScoreChanged;
     public event Action OnPlayerDied;
 
     public void UpdateHealth(float newHealth)
@@ -47,5 +50,22 @@ public class PlayerDataSO : ScriptableObject
     public void resetShotDelay()
     {
         shotDelay = baseShotDelay;
+    }
+
+    public void AddScore(int points)
+    {
+        score += points;
+        OnScoreChanged?.Invoke(score);
+    }
+
+    public int GetScore()
+    {
+        return score;
+    }
+
+    public void ResetScore()
+    {
+        score = 0;
+        OnScoreChanged?.Invoke(score);
     }
 }

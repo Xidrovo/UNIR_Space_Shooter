@@ -4,8 +4,10 @@ public class EnemyStats : MonoBehaviour
 {
     [SerializeField] private int health = 1;
     [SerializeField] private int damage = 1;
+    [SerializeField] private int points = 10;
 
     [SerializeField] private GameObject[] spawnItemPrefabs;
+    [SerializeField] private PlayerDataSO playerData;
     private Rigidbody2D rb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,6 +36,7 @@ public class EnemyStats : MonoBehaviour
             if (health <= 0)
             {
                 spawnItem();
+                playerData.AddScore(points);
                 Destroy(gameObject);
             }
         }

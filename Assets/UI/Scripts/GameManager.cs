@@ -7,6 +7,8 @@ public class GameManager : MonoBehaviour
 
     private void OnEnable()
     {
+        playerData.ResetHealth();
+        playerData.ResetScore();
         playerData.OnPlayerDied += HandleGameOver;
     }
 
@@ -23,6 +25,8 @@ public class GameManager : MonoBehaviour
     public void RestartLevel()
     {
         Time.timeScale = 1f;
+        playerData.ResetHealth();
+        playerData.ResetScore();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

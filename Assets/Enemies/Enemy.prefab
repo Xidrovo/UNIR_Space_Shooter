@@ -144,9 +144,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   health: 1
   damage: 10
+  points: 10
   spawnItemPrefabs:
   - {fileID: 3972598218645422085, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
   - {fileID: 6884819518727402019, guid: b4572c46b0b60784eb09d8242333bc52, type: 3}
+  playerData: {fileID: 11400000, guid: d85da45fc66ccdd45bdddbb6909f8172, type: 2}
 --- !u!114 &1966648859274411359
 MonoBehaviour:
   m_ObjectHideFlags: 0

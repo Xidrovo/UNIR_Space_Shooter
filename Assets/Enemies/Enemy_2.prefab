@@ -81,6 +81,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5090852856021414413, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
+      propertyPath: points
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5090852856021414413, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
       propertyPath: spawnItemPrefabs.Array.size
       value: 2
       objectReference: {fileID: 0}

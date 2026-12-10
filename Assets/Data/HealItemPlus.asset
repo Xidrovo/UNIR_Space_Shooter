@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 924cf64acb4b2a74bbfd09c507b421b2, type: 3}
   m_Name: HealItemPlus
   m_EditorClassIdentifier: Assembly-CSharp::HealEffectoSO
-  playerData: {fileID: 0}
-  healAmount: 25
+  playerData: {fileID: 11400000, guid: d85da45fc66ccdd45bdddbb6909f8172, type: 2}
+  healAmount: 100
+  lootPorcentageValue: 0.4
