@@ -95,7 +95,7 @@
                 {
                     "name": "",
                     "id": "08cc43fe-6146-4e8e-b680-73c8f44e1c7b",
-                    "path": "<XInputController>/buttonWest",
+                    "path": "<XInputController>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

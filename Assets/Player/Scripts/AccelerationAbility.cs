@@ -49,21 +49,16 @@ public class Ability : MonoBehaviour
         StartCoroutine(DashRoutine());
     }
 
-    private IEnumerator DashRoutine(bool accelerateToReturn = false)
+    private IEnumerator DashRoutine()
     {
         shouldAccelerate = true;
 
         yield return new WaitForSeconds(decelerationDelay);
 
-        if (accelerateToReturn)
-        {
-            
-        } else
-        {
-            setAcceleration(-acceleration);
-            yield return new WaitForSeconds(decelerationDelay);
-            setAcceleration(-acceleration);
-        }
+        // Makes the ship to return to original position.
+        setAcceleration(-acceleration);
+        yield return new WaitForSeconds(decelerationDelay);
+        setAcceleration(-acceleration);
 
         shouldAccelerate = false;
     }

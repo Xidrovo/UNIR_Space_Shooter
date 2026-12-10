@@ -22,4 +22,10 @@ public class BulletMovement : MonoBehaviour
     {
         rb.linearVelocityY = speed;
     }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        Debug.Log("Bullet hit: " + other.tag);
+        Destroy(gameObject);
+    }
 }
