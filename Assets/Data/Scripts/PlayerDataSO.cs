@@ -67,6 +67,11 @@ public class PlayerDataSO : ScriptableObject
         OnBombsChanged?.Invoke(bombs);
     }
 
+    public int GetBombs()
+    {
+        return bombs;
+    }
+
     public void resetBombs()
     {
         bombs = initialBombs;
