@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,33 +6,66 @@ public class Movement : MonoBehaviour
 {
     [SerializeField] private float horizontalSpeed = 5f;
     [SerializeField] private float fordwardSpeed = 5f;
+    [SerializeField] private Transform fireSpawnPosition;
+
+    [Header("Player Actions")]
+    [SerializeField] InputActionReference Move;
+    [SerializeField] InputActionReference Shot;
+    [SerializeField] InputActionReference DashUp;
+    [SerializeField] InputActionReference DashDown;
     private Rigidbody2D rb;
     private Ability ability;
+    private Fire fire;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         ability = GetComponent<Ability>();
+        fire = GetComponent<Fire>();
 
         rb.bodyType = RigidbodyType2D.Kinematic;
     }
 
+    private void OnEnable()
+    {
+        Move.action.Enable();
+        Shot.action.Enable();
+        DashUp.action.Enable();
+        DashDown.action.Enable();
+
+        Move.action.started += OnMove;
+        Move.action.performed += OnMove;
+        Move.action.canceled += OnMove;
+
+        Shot.action.started += OnShot;
+        DashUp.action.started += OnDashUp;
+        DashDown.action.started += OnDashDown;
+    }
+
+    private void OnDashUp(InputAction.CallbackContext context)
+    {
+        ability.dashUp();
+    }
+
+    private void OnDashDown(InputAction.CallbackContext context)
+    {
+        ability.dashDown();
+    }
+
+    private void OnShot(InputAction.CallbackContext context)
+    {
+        fire.shoot(fireSpawnPosition.position);
+    }
+
     private void FixedUpdate()
     {
-        if (Keyboard.current.aKey.isPressed)
-        {
-            rb.linearVelocityX = -horizontalSpeed;
-        }
-        else if (Keyboard.current.dKey.isPressed)
-        {
-            rb.linearVelocityX = horizontalSpeed;
-        }
-        else
-        {
-            rb.linearVelocityX = 0;
-        }
-
         fordwardMovement();
+    }
+    Vector2 rawMovement;
+    private void OnMove(InputAction.CallbackContext context)
+    {
+        rawMovement = context.ReadValue<Vector2>();
+        rb.linearVelocityX = rawMovement.x * horizontalSpeed;
     }
 
     void fordwardMovement()
@@ -39,4 +73,19 @@ public class Movement : MonoBehaviour
         rb.linearVelocityY = fordwardSpeed + ability.getAcceleration();
     }
     
+    void OnDisable()
+    {
+        Move.action.Disable();
+        Shot.action.Disable();
+        DashUp.action.Disable();
+        DashDown.action.Disable();
+
+        Move.action.started -= OnMove;
+        Move.action.performed -= OnMove;
+        Move.action.canceled -= OnMove;
+
+        Shot.action.started -= OnShot;
+        DashUp.action.started -= OnDashUp;
+        DashDown.action.started -= OnDashDown;
+    }
 }

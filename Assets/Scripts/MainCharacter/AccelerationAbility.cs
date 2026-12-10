@@ -12,23 +12,6 @@ public class Ability : MonoBehaviour
     private void FixedUpdate()
     {
         getAcceleration();
-        if (!shouldAccelerate)
-        {
-            if (Keyboard.current.qKey.isPressed)
-                {
-                    shouldAccelerate = true;
-                    acelerate = true;
-                    getAcceleration();
-                    StartCoroutine(DashRoutine());
-                }
-            if (Keyboard.current.eKey.isPressed)
-                {
-                    shouldAccelerate = true;
-                    acelerate = false;
-                    getAcceleration();
-                    StartCoroutine(DashRoutine());
-                }
-        }
     }
 
     //Returns acceleration or desacceleration if a key is pressed, 
@@ -44,6 +27,26 @@ public class Ability : MonoBehaviour
     public void setAcceleration(float newAcceleration)
     {
         acceleration = newAcceleration;
+    }
+
+    public void dashUp()
+    {
+        if (shouldAccelerate) return;
+
+        shouldAccelerate = true;
+        acelerate = true;
+        getAcceleration();
+        StartCoroutine(DashRoutine());
+    }
+
+    public void dashDown()
+    {
+        if (shouldAccelerate) return;
+        
+        shouldAccelerate = true;
+        acelerate = false;
+        getAcceleration();
+        StartCoroutine(DashRoutine());
     }
 
     private IEnumerator DashRoutine(bool accelerateToReturn = false)

@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerDamage : MonoBehaviour
 {
-    [SerializeField] private PlayerDataSO playerData;
+    [SerializeField] PlayerDataSO playerData;    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
