@@ -5,6 +5,9 @@ public class BulletMovement : MonoBehaviour
     [SerializeField] private float speed = 10f;
     private Rigidbody2D rb;
 
+    private string ownerTag = "Player";
+    private float damage = 1f;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -17,6 +20,19 @@ public class BulletMovement : MonoBehaviour
         speed = direction * speed;
     }
 
+    public void Init(float direction, float damage, string tag, string ownerTag)
+    {
+        speed = direction * speed;
+        this.damage = damage;
+        gameObject.tag = tag;
+        this.ownerTag = ownerTag;
+    }
+
+    public float getDamage()
+    {
+        return damage;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -25,7 +41,8 @@ public class BulletMovement : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Bullet hit: " + other.tag);
+        if (other.CompareTag(ownerTag)) return;
+
         Destroy(gameObject);
     }
 }

@@ -10,12 +10,12 @@ public class PlayerDamage : MonoBehaviour
         playerData.ResetHealth();
     }
 
-    // Update is called once per frame
-    void FixedUpdate()
+    void OnTriggerEnter2D(Collider2D collision)
     {
-        if (Keyboard.current.cKey.isPressed)
+        if (collision.CompareTag("EnemyBullet"))
         {
-            playerData.UpdateHealth(playerData.currentHealth - 5);
+            BulletMovement bullet = collision.GetComponent<BulletMovement>();
+            playerData.UpdateHealth(playerData.currentHealth - bullet.getDamage());
         }
     }
 }
