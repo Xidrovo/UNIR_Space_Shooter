@@ -4,6 +4,8 @@ public class EnemyStats : MonoBehaviour
 {
     [SerializeField] private int health = 1;
     [SerializeField] private int damage = 1;
+
+    [SerializeField] private GameObject[] spawnItemPrefabs;
     private Rigidbody2D rb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -31,6 +33,7 @@ public class EnemyStats : MonoBehaviour
             health--;
             if (health <= 0)
             {
+                spawnItem();
                 Destroy(gameObject);
             }
         }
@@ -39,5 +42,26 @@ public class EnemyStats : MonoBehaviour
     public int getDamage()
     {
         return damage;
+    }
+
+    void spawnItem()
+    {
+        if (spawnItemPrefabs.Length > 0)
+        {
+            foreach (GameObject item in spawnItemPrefabs)
+            {
+                OnPickUp pickup = item.GetComponent<OnPickUp>();
+                if (pickup == null || pickup.ItemEffect == null) continue;
+
+                int randomIndex = Random.Range(0, 100);
+                float lootPercentage = pickup.ItemEffect.lootPorcentage();
+                if (randomIndex < lootPercentage * 100)
+                {
+                    Instantiate(item, transform.position, Quaternion.identity);
+                    break;
+                }
+            }
+            
+        }
     }
 }

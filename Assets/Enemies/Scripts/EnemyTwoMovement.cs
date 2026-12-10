@@ -26,7 +26,6 @@ public class EnemyTwoMovement : MonoBehaviour
     {
         if (collision.CompareTag("HorizontalBoundary"))
         {
-            Debug.Log("HorizontalBoundary" + fordwardSpeed);
             fordwardSpeed = -fordwardSpeed;
         }
     }

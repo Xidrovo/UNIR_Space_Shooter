@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 393095255680174990, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.61928
+      value: 7.1094303
       objectReference: {fileID: 0}
     - target: {fileID: 393095255680174990, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 18.95
+      value: 1.9655209
       objectReference: {fileID: 0}
     - target: {fileID: 393095255680174990, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -26,11 +26,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 393095255680174990, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 393095255680174990, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 393095255680174990, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
       propertyPath: m_LocalRotation.z
@@ -80,49 +80,36 @@ PrefabInstance:
       propertyPath: damage
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 5090852856021414413, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
+      propertyPath: spawnItemPrefabs.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5090852856021414413, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
+      propertyPath: 'spawnItemPrefabs.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3972598218645422085, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
+    - target: {fileID: 5090852856021414413, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
+      propertyPath: 'spawnItemPrefabs.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6884819518727402019, guid: b4572c46b0b60784eb09d8242333bc52, type: 3}
+    - target: {fileID: 8319483358190038002, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
+      propertyPath: 'scriptsToActivate.Array.data[0]'
+      value: 
+      objectReference: {fileID: 4974270174330835204}
     m_RemovedComponents:
     - {fileID: 5245756197047192346, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1036842290528637074, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
-      insertIndex: 3
-      addedObject: {fileID: 7616087380419574583}
-    - targetCorrespondingSourceObject: {fileID: 1036842290528637074, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4974270174330835204}
   m_SourcePrefab: {fileID: 100100000, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
---- !u!114 &676735230748658960 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1966648859274411359, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
-  m_PrefabInstance: {fileID: 1310212883098792015}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2039379927726399709}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 010d203a8f5915d4081efa4d26ee0033, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyShoot
 --- !u!1 &2039379927726399709 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1036842290528637074, guid: 0d7c73c7860fdaa4ba48e3b8f517517f, type: 3}
   m_PrefabInstance: {fileID: 1310212883098792015}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7616087380419574583
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2039379927726399709}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d22cbb15cc968f34a8f2d9adbef95684, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WakeUp
-  scriptsToActivate:
-  - {fileID: 676735230748658960}
-  - {fileID: 4974270174330835204}
 --- !u!114 &4974270174330835204
 MonoBehaviour:
   m_ObjectHideFlags: 0

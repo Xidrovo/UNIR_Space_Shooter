@@ -8,13 +8,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1236886337164832049, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
+      propertyPath: m_Color.b
+      value: 0.11774653
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236886337164832049, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
+      propertyPath: m_Color.g
+      value: 0.790715
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236886337164832049, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
+      propertyPath: m_Color.r
+      value: 0.9245283
+      objectReference: {fileID: 0}
     - target: {fileID: 1879459726266934619, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -9.11643
       objectReference: {fileID: 0}
     - target: {fileID: 1879459726266934619, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 22.8
+      value: 7.82838
       objectReference: {fileID: 0}
     - target: {fileID: 1879459726266934619, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -51,6 +63,14 @@ PrefabInstance:
     - target: {fileID: 3972598218645422085, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
       propertyPath: m_Name
       value: ShotBoost Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6244413978162334494, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
+      propertyPath: itemEffect
+      value: 
+      objectReference: {fileID: 11400000, guid: 9822572090b4b674db8eaa8ee67706f8, type: 2}
+    - target: {fileID: 6907781979382273195, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
