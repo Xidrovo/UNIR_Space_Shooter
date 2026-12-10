@@ -30,7 +30,7 @@ public class EnemyStats : MonoBehaviour
             Destroy(gameObject);
         }
 
-        if (collision.CompareTag("PlayerBullet"))
+        if (collision.CompareTag("PlayerBullet") || collision.CompareTag("Bomb"))
         {
             health--;
             if (health <= 0)

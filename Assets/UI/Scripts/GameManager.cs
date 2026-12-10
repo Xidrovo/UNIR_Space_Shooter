@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     {
         playerData.ResetHealth();
         playerData.ResetScore();
+        playerData.resetBombs();
         playerData.OnPlayerDied += HandleGameOver;
     }
 
@@ -27,6 +28,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         playerData.ResetHealth();
         playerData.ResetScore();
+        playerData.resetBombs();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

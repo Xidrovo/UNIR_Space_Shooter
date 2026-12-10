@@ -12,9 +12,12 @@ public class PlayerDataSO : ScriptableObject
     private float baseShotDelay = 0.5f;
 
     private int score = 0;
+    private int bombs = 0;
+    public int initialBombs = 0;
 
     public event Action<float> OnHealthChanged;
     public event Action<int> OnScoreChanged;
+    public event Action<int> OnBombsChanged;
     public event Action OnPlayerDied;
 
     public void UpdateHealth(float newHealth)
@@ -56,6 +59,18 @@ public class PlayerDataSO : ScriptableObject
     {
         score += points;
         OnScoreChanged?.Invoke(score);
+    }
+
+    public void AddBombs(int amount)
+    {
+        bombs = Math.Clamp(bombs + amount, 0, 3);
+        OnBombsChanged?.Invoke(bombs);
+    }
+
+    public void resetBombs()
+    {
+        bombs = initialBombs;
+        OnBombsChanged?.Invoke(bombs);
     }
 
     public int GetScore()

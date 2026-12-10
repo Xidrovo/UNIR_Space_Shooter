@@ -9,6 +9,7 @@ TagManager:
   - Enemy
   - HorizontalBoundary
   - BottomLimit
+  - Bomb
   layers:
   - Default
   - TransparentFX

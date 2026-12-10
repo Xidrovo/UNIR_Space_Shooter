@@ -11,6 +11,7 @@ public class Movement : MonoBehaviour
     [Header("Player Actions")]
     [SerializeField] InputActionReference Move;
     [SerializeField] InputActionReference Shot;
+    [SerializeField] InputActionReference Bomb;
     [SerializeField] InputActionReference DashUp;
     [SerializeField] InputActionReference DashDown;
     private Rigidbody2D rb;
@@ -32,12 +33,14 @@ public class Movement : MonoBehaviour
         Shot.action.Enable();
         DashUp.action.Enable();
         DashDown.action.Enable();
+        Bomb.action.Enable();
 
         Move.action.started += OnMove;
         Move.action.performed += OnMove;
         Move.action.canceled += OnMove;
 
         Shot.action.started += OnShot;
+        Bomb.action.started += OnBomb;
         DashUp.action.started += OnDashUp;
         DashDown.action.started += OnDashDown;
     }
@@ -55,6 +58,11 @@ public class Movement : MonoBehaviour
     private void OnShot(InputAction.CallbackContext context)
     {
         fire.shoot(fireSpawnPosition.position);
+    }
+
+    private void OnBomb(InputAction.CallbackContext context)
+    {
+        fire.throwBomb(fireSpawnPosition.position);
     }
 
     private void FixedUpdate()
@@ -77,6 +85,7 @@ public class Movement : MonoBehaviour
     {
         Move.action.Disable();
         Shot.action.Disable();
+        Bomb.action.Disable();
         DashUp.action.Disable();
         DashDown.action.Disable();
 
@@ -85,6 +94,7 @@ public class Movement : MonoBehaviour
         Move.action.canceled -= OnMove;
 
         Shot.action.started -= OnShot;
+        Bomb.action.started -= OnBomb;
         DashUp.action.started -= OnDashUp;
         DashDown.action.started -= OnDashDown;
     }

@@ -115,7 +115,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WakeUp
   scriptsToActivate:
-  - {fileID: 5245756197047192346}
+  - {fileID: 1966648859274411359}
   - {fileID: 1966648859274411359}
 --- !u!114 &5245756197047192346
 MonoBehaviour:
@@ -148,6 +148,7 @@ MonoBehaviour:
   spawnItemPrefabs:
   - {fileID: 3972598218645422085, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
   - {fileID: 6884819518727402019, guid: b4572c46b0b60784eb09d8242333bc52, type: 3}
+  - {fileID: 3972598218645422085, guid: 3c545c9da541a7d45b4eb78efdb2c9c8, type: 3}
   playerData: {fileID: 11400000, guid: d85da45fc66ccdd45bdddbb6909f8172, type: 2}
 --- !u!114 &1966648859274411359
 MonoBehaviour:
