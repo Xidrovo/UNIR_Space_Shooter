@@ -20,24 +20,33 @@ public class Fire : MonoBehaviour
         playerData.OnBombsChanged -= UpdateCanThrowBomb;
     }
 
-    public void shoot(Vector2 spawnPosition)
+    public void shoot(Vector2 spawnPosition, PlayerAudio audioShot)
     {
         if (!canShoot) return;
 
+
         GameObject bullet = Instantiate(BulletPrefab, spawnPosition, Quaternion.identity);
         BulletMovement bulletMovement = bullet.GetComponent<BulletMovement>();
+        if (audioShot != null)
+        {
+            audioShot.PlayShoot();
+        }
         bulletMovement.Init(1f);
         canShoot = false;
         StartCoroutine(FireRoutine());
     }
 
-    public void throwBomb(Vector2 spawnPosition)
+    public void throwBomb(Vector2 spawnPosition, PlayerAudio audioBomb)
     {
         if (!throwBombDelay || !hasBombs) return;
 
         GameObject bomb = Instantiate(BombPrefab, spawnPosition, Quaternion.identity);
         BombMovement bombMovement = bomb.GetComponent<BombMovement>();
         playerData.AddBombs(-1);
+        if (audioBomb != null)
+        {
+            audioBomb.PlayBomb();
+        }
         bombMovement.Init(1f);
         throwBombDelay = false;
         StartCoroutine(BombRoutine());

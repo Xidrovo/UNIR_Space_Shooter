@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BombEffectoSO
   playerData: {fileID: 11400000, guid: d85da45fc66ccdd45bdddbb6909f8172, type: 2}
   bombAmount: 1
-  lootPorcentageValue: 0.9
+  lootPorcentageValue: 0.3

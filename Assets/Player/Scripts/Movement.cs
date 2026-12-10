@@ -4,9 +4,13 @@ using UnityEngine.InputSystem;
 
 public class Movement : MonoBehaviour
 {
+    [Header("Player Attributes")]
     [SerializeField] private float horizontalSpeed = 5f;
     [SerializeField] private float fordwardSpeed = 5f;
     [SerializeField] private Transform fireSpawnPosition;
+
+    [Header("Player Sound Effects")]
+    [SerializeField] private PlayerAudio playerAudio;
 
     [Header("Player Actions")]
     [SerializeField] InputActionReference Move;
@@ -57,12 +61,12 @@ public class Movement : MonoBehaviour
 
     private void OnShot(InputAction.CallbackContext context)
     {
-        fire.shoot(fireSpawnPosition.position);
+        fire.shoot(fireSpawnPosition.position, playerAudio);
     }
 
     private void OnBomb(InputAction.CallbackContext context)
     {
-        fire.throwBomb(fireSpawnPosition.position);
+        fire.throwBomb(fireSpawnPosition.position, playerAudio);
     }
 
     private void FixedUpdate()

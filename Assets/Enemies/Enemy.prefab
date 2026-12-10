@@ -115,7 +115,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WakeUp
   scriptsToActivate:
-  - {fileID: 1966648859274411359}
+  - {fileID: 5245756197047192346}
   - {fileID: 1966648859274411359}
 --- !u!114 &5245756197047192346
 MonoBehaviour:

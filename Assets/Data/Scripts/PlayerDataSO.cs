@@ -4,17 +4,20 @@ using System;
 [CreateAssetMenu(fileName = "PlayerDataSO", menuName = "Player/PlayerDataSO")]
 public class PlayerDataSO : ScriptableObject
 {
+    [Header("Health Attributes")]
     public float maxHealth = 100f;
     public float currentHealth = 100f;
+    [SerializeField] private float invulnerabilityTime = 0.5f;
     private bool isDead = false;
 
-    private float shotDelay = 0.5f;
-    private float baseShotDelay = 0.5f;
-
+    [Header("Shot Attributes")]
+    [SerializeField] private float shotDelay = 0.5f;
+    [SerializeField] private float baseShotDelay = 0.5f;
+    [SerializeField] private int bombs = 0;
+    [SerializeField] public int initialBombs = 0;
+    
     private int score = 0;
-    private int bombs = 0;
-    public int initialBombs = 0;
-
+    
     public event Action<float> OnHealthChanged;
     public event Action<int> OnScoreChanged;
     public event Action<int> OnBombsChanged;
@@ -87,5 +90,10 @@ public class PlayerDataSO : ScriptableObject
     {
         score = 0;
         OnScoreChanged?.Invoke(score);
+    }
+
+    public float GetInvulnerabilityTime()
+    {
+        return invulnerabilityTime;
     }
 }
