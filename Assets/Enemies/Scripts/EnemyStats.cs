@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EnemyStats : MonoBehaviour
 {
     [SerializeField] private int health = 1;
     [SerializeField] private int damage = 1;
     [SerializeField] private int points = 10;
+    [SerializeField] private bool isEnemyBoss = false;
 
     [SerializeField] private GameObject[] spawnItemPrefabs;
     [SerializeField] private PlayerDataSO playerData;
@@ -44,6 +46,10 @@ public class EnemyStats : MonoBehaviour
 
                 spawnItem();
                 playerData.AddScore(points);
+                if (isEnemyBoss)
+                {
+                    SceneManager.LoadScene("GameOver");
+                }
                 Destroy(gameObject);
             }
             else if (enemyAudio != null)

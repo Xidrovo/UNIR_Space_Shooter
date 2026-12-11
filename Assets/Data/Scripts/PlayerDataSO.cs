@@ -17,6 +17,8 @@ public class PlayerDataSO : ScriptableObject
     [SerializeField] private float shotDelayStep = 0.1f;
     [SerializeField] private int bombs = 0;
     [SerializeField] public int initialBombs = 0;
+
+    private bool isVictory = false;
     
     private int score = 0;
     
@@ -25,6 +27,7 @@ public class PlayerDataSO : ScriptableObject
     public event Action<int> OnScoreChanged;
     public event Action<int> OnBombsChanged;
     public event Action OnPlayerDied;
+    public event Action OnGameOver;
 
     public void UpdateHealth(float newHealth)
     {
@@ -44,6 +47,11 @@ public class PlayerDataSO : ScriptableObject
     {
         isDead = false;
         UpdateHealth(maxHealth);
+    }
+
+    public void TriggerGameOver()
+    {
+        OnGameOver?.Invoke();
     }
 
     public void setShotDelay(float newDelay)
@@ -110,5 +118,15 @@ public class PlayerDataSO : ScriptableObject
     public float GetInvulnerabilityTime()
     {
         return invulnerabilityTime;
+    }
+
+    public void isVictoryAchieved()
+    {
+        isVictory = true;
+    }
+
+    public void resetVictory()
+    {
+        isVictory = false;
     }
 }

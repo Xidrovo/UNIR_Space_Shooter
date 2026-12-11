@@ -11,12 +11,13 @@ public class GameManager : MonoBehaviour
         playerData.ResetScore();
         playerData.resetBombs();
         playerData.resetShotDelay();
-        playerData.OnPlayerDied += HandleGameOver;
+        playerData.resetVictory();
+        playerData.OnGameOver += HandleGameOver;
     }
 
     private void OnDisable()
     {
-        playerData.OnPlayerDied -= HandleGameOver;
+        playerData.OnGameOver -= HandleGameOver;
     }
 
     private void HandleGameOver()
@@ -31,6 +32,7 @@ public class GameManager : MonoBehaviour
         playerData.ResetScore();
         playerData.resetBombs();
         playerData.resetShotDelay();
+        playerData.resetVictory();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

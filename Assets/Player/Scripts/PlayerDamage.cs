@@ -1,46 +1,77 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerDamage : MonoBehaviour
 {
-    [SerializeField] PlayerDataSO playerData;
+    [SerializeField] private PlayerDataSO playerData;
     [SerializeField] private PlayerAudio audioShot;
+    [SerializeField] private float deathAnimationDuration = 2f;
 
+    private Animator animator;
     private bool isInvulnerable = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private bool isDying = false;
+
+    private void Awake()
+    {
+        animator = GetComponentInChildren<Animator>();
+    }
+
+    private void OnEnable()
+    {
+        playerData.OnPlayerDied += HandlePlayerDied;
+    }
+
+    private void Start()
     {
         playerData.ResetHealth();
     }
 
     private void OnDisable()
     {
+        playerData.OnPlayerDied -= HandlePlayerDied;
         isInvulnerable = false;
     }
 
-    void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("EnemyBullet") || collision.CompareTag("Enemy"))
+        if (isDying || isInvulnerable) return;
+
+        float damage;
+        if (collision.CompareTag("EnemyBullet"))
         {
-            if (isInvulnerable) return;
-
-            StartCoroutine(InvulnerabilityRoutine());
-
-            float damage = 0f;
-            if (collision.CompareTag("EnemyBullet"))
-            {
-                BulletMovement bullet = collision.GetComponent<BulletMovement>();
-                damage = bullet.getDamage();
-            }
-            else if (collision.CompareTag("Enemy"))
-            {
-                damage = 25f;
-            }
-            playHitSound();
-            playerData.UpdateHealth(playerData.currentHealth - damage);
-            playerData.LoseShotBoost();
+            damage = collision.GetComponent<BulletMovement>().getDamage();
         }
+        else if (collision.CompareTag("Enemy"))
+        {
+            damage = 25f;
+        }
+        else
+        {
+            return;
+        }
+
+        StartCoroutine(InvulnerabilityRoutine());
+        playHitSound();
+        playerData.UpdateHealth(playerData.currentHealth - damage);
+        playerData.LoseShotBoost();
+    }
+
+    private void HandlePlayerDied()
+    {
+        StartCoroutine(DeathRoutine());
+    }
+
+    private IEnumerator DeathRoutine()
+    {
+        isDying = true;
+        GetComponent<Movement>().enabled = false;
+        GetComponent<Fire>().enabled = false;
+        GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+
+        animator.SetBool("isDead", true);
+        yield return new WaitForSeconds(deathAnimationDuration);
+
+        playerData.TriggerGameOver();
     }
 
     private IEnumerator InvulnerabilityRoutine()
@@ -50,7 +81,7 @@ public class PlayerDamage : MonoBehaviour
         isInvulnerable = false;
     }
 
-    void playHitSound()
+    private void playHitSound()
     {
         if (audioShot != null)
         {
