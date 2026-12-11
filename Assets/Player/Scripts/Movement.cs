@@ -22,6 +22,8 @@ public class Movement : MonoBehaviour
     private Ability ability;
     private Fire fire;
     private bool isShooting = false;
+    private bool blockedLeft = false;
+    private bool blockedRight = false;
 
     private void Awake()
     {
@@ -87,18 +89,57 @@ public class Movement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        HorizontalMovement();
         fordwardMovement();
     }
+
     Vector2 rawMovement;
     private void OnMove(InputAction.CallbackContext context)
     {
         rawMovement = context.ReadValue<Vector2>();
-        rb.linearVelocityX = rawMovement.x * horizontalSpeed;
+    }
+
+    private void HorizontalMovement()
+    {
+        float moveX = rawMovement.x;
+        if ((moveX < 0f && blockedLeft) || (moveX > 0f && blockedRight))
+        {
+            moveX = 0f;
+        }
+        rb.linearVelocityX = moveX * horizontalSpeed;
     }
 
     void fordwardMovement()
     {
         rb.linearVelocityY = fordwardSpeed + ability.getAcceleration();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!other.CompareTag("HorizontalBoundary")) return;
+
+        if (other.bounds.center.x < transform.position.x)
+        {
+            blockedLeft = true;
+        }
+        else
+        {
+            blockedRight = true;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (!other.CompareTag("HorizontalBoundary")) return;
+
+        if (other.bounds.center.x < transform.position.x)
+        {
+            blockedLeft = false;
+        }
+        else
+        {
+            blockedRight = false;
+        }
     }
     
     void OnDisable()
@@ -114,6 +155,9 @@ public class Movement : MonoBehaviour
         Move.action.canceled -= OnMove;
 
         isShooting = false;
+        rawMovement = Vector2.zero;
+        blockedLeft = false;
+        blockedRight = false;
 
         Shot.action.started -= OnShotStarted;
         Shot.action.canceled -= OnShotCanceled;
