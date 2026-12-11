@@ -84,6 +84,18 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 8872491860837590432, guid: a8b9a747be8eaeb45b65465dac4dc1f9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8872491860837590432, guid: a8b9a747be8eaeb45b65465dac4dc1f9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8872491860837590432, guid: a8b9a747be8eaeb45b65465dac4dc1f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 625108689391840880, guid: a8b9a747be8eaeb45b65465dac4dc1f9, type: 3}
     - {fileID: 5961652348842942582, guid: a8b9a747be8eaeb45b65465dac4dc1f9, type: 3}

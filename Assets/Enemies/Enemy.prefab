@@ -147,6 +147,7 @@ MonoBehaviour:
   health: 1
   damage: 10
   points: 10
+  isEnemyBoss: 0
   spawnItemPrefabs:
   - {fileID: 3972598218645422085, guid: 77452baab2d1ae14aab01925e0b8fd2c, type: 3}
   - {fileID: 6884819518727402019, guid: b4572c46b0b60784eb09d8242333bc52, type: 3}
@@ -164,7 +165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 010d203a8f5915d4081efa4d26ee0033, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShoot
-  BulletPrefab: {fileID: 4987960491796702765, guid: a8b9a747be8eaeb45b65465dac4dc1f9, type: 3}
+  BulletPrefab: {fileID: 5180708705425393095, guid: 3ca4e03ee96eb384690ffeb2cbc9ccd2, type: 3}
   shootPoint: {fileID: 2584003001752125389}
   bulletTag: EnemyBullet
   shootDelay: 1
