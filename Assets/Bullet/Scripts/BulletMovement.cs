@@ -41,7 +41,13 @@ public class BulletMovement : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag(ownerTag)) return;
+        if (other.CompareTag(ownerTag)
+            || other.CompareTag("PlayerBullet")
+            || other.CompareTag("EnemyBullet")
+            || other.CompareTag("Bomb"))
+        {
+            return;
+        }
 
         Destroy(gameObject);
     }

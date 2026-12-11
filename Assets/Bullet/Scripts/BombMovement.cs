@@ -35,7 +35,14 @@ public class BombMovement : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (isExploding || other.CompareTag(ownerTag) || other.CompareTag("PlayerBullet")) return;
+        if (isExploding
+            || other.CompareTag(ownerTag)
+            || other.CompareTag("PlayerBullet")
+            || other.CompareTag("EnemyBullet")
+            || other.CompareTag("Bomb"))
+        {
+            return;
+        }
 
         StartCoroutine(ExplodeRoutine());
     }

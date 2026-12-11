@@ -39,7 +39,7 @@ public class PlayerDamage : MonoBehaviour
             }
             playHitSound();
             playerData.UpdateHealth(playerData.currentHealth - damage);
-            playerData.resetShotDelay();
+            playerData.LoseShotBoost();
         }
     }
 

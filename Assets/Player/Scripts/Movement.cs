@@ -21,6 +21,7 @@ public class Movement : MonoBehaviour
     private Rigidbody2D rb;
     private Ability ability;
     private Fire fire;
+    private bool isShooting = false;
 
     private void Awake()
     {
@@ -43,7 +44,8 @@ public class Movement : MonoBehaviour
         Move.action.performed += OnMove;
         Move.action.canceled += OnMove;
 
-        Shot.action.started += OnShot;
+        Shot.action.started += OnShotStarted;
+        Shot.action.canceled += OnShotCanceled;
         Bomb.action.started += OnBomb;
         DashUp.action.started += OnDashUp;
         DashDown.action.started += OnDashDown;
@@ -59,14 +61,28 @@ public class Movement : MonoBehaviour
         ability.dashDown();
     }
 
-    private void OnShot(InputAction.CallbackContext context)
+    private void OnShotStarted(InputAction.CallbackContext context)
     {
+        isShooting = true;
         fire.shoot(fireSpawnPosition.position, playerAudio);
+    }
+
+    private void OnShotCanceled(InputAction.CallbackContext context)
+    {
+        isShooting = false;
     }
 
     private void OnBomb(InputAction.CallbackContext context)
     {
         fire.throwBomb(fireSpawnPosition.position, playerAudio);
+    }
+
+    private void Update()
+    {
+        if (isShooting)
+        {
+            fire.shoot(fireSpawnPosition.position, playerAudio);
+        }
     }
 
     private void FixedUpdate()
@@ -97,7 +113,10 @@ public class Movement : MonoBehaviour
         Move.action.performed -= OnMove;
         Move.action.canceled -= OnMove;
 
-        Shot.action.started -= OnShot;
+        isShooting = false;
+
+        Shot.action.started -= OnShotStarted;
+        Shot.action.canceled -= OnShotCanceled;
         Bomb.action.started -= OnBomb;
         DashUp.action.started -= OnDashUp;
         DashDown.action.started -= OnDashDown;

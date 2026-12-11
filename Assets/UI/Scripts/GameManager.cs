@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleGameOver()
     {
-        Debug.Log("gameover");
+        SceneManager.LoadScene("GameOver");
     }
 
     public void RestartLevel()

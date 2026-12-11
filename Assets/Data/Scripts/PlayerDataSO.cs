@@ -14,6 +14,7 @@ public class PlayerDataSO : ScriptableObject
     [SerializeField] private float shotDelay = 0.5f;
     [SerializeField] private float baseShotDelay = 0.5f;
     [SerializeField] private float minShotDelay = 0.1f;
+    [SerializeField] private float shotDelayStep = 0.1f;
     [SerializeField] private int bombs = 0;
     [SerializeField] public int initialBombs = 0;
     
@@ -65,6 +66,11 @@ public class PlayerDataSO : ScriptableObject
     {
         shotDelay = baseShotDelay;
         OnShotDelayChanged?.Invoke(shotDelay);
+    }
+
+    public void LoseShotBoost()
+    {
+        setShotDelay(shotDelay + shotDelayStep);
     }
 
     public void AddScore(int points)
