@@ -13,12 +13,14 @@ public class PlayerDataSO : ScriptableObject
     [Header("Shot Attributes")]
     [SerializeField] private float shotDelay = 0.5f;
     [SerializeField] private float baseShotDelay = 0.5f;
+    [SerializeField] private float minShotDelay = 0.1f;
     [SerializeField] private int bombs = 0;
     [SerializeField] public int initialBombs = 0;
     
     private int score = 0;
     
     public event Action<float> OnHealthChanged;
+    public event Action<float> OnShotDelayChanged;
     public event Action<int> OnScoreChanged;
     public event Action<int> OnBombsChanged;
     public event Action OnPlayerDied;
@@ -45,7 +47,8 @@ public class PlayerDataSO : ScriptableObject
 
     public void setShotDelay(float newDelay)
     {
-        shotDelay = Mathf.Max(0.1f, newDelay);
+        shotDelay = Mathf.Clamp(newDelay, minShotDelay, baseShotDelay);
+        OnShotDelayChanged?.Invoke(shotDelay);
     }
 
     public float getShotDelay()
@@ -53,9 +56,15 @@ public class PlayerDataSO : ScriptableObject
         return shotDelay;
     }
 
+    public float GetNormalizedAttackSpeed()
+    {
+        return Mathf.InverseLerp(baseShotDelay, minShotDelay, shotDelay);
+    }
+
     public void resetShotDelay()
     {
         shotDelay = baseShotDelay;
+        OnShotDelayChanged?.Invoke(shotDelay);
     }
 
     public void AddScore(int points)
