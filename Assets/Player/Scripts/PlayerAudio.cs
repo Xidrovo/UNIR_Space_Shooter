@@ -19,6 +19,7 @@ public class PlayerAudio : MonoBehaviour
     public void PlayDash() => PlayClip(dashClip);
     public void PlayBomb() => PlayClip(bombClip);
     public void PlayHit() => PlayClip(hitClip);
+    public void PlayPickup(AudioClip clip) => PlayClip(clip);
 
     private void PlayClip(AudioClip clip)
     {

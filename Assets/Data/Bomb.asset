@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b9910282da82f94594f75ed42c433d8, type: 3}
   m_Name: Bomb
   m_EditorClassIdentifier: Assembly-CSharp::BombEffectoSO
+  pickupClip: {fileID: 8300000, guid: b88114503f1fd684b863b587435143f9, type: 3}
   playerData: {fileID: 11400000, guid: d85da45fc66ccdd45bdddbb6909f8172, type: 2}
   bombAmount: 1
   lootPorcentageValue: 0.3

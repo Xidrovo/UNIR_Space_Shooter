@@ -9,10 +9,12 @@ public class EnemyShoot : MonoBehaviour
     [SerializeField] private float shootDelay = 0.5f;
 
     private EnemyStats stats;
+    private EnemyAudio enemyAudio;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         stats = GetComponent<EnemyStats>();
+        enemyAudio = GetComponent<EnemyAudio>();
         StartCoroutine(ShootRoutine());
     }
 
@@ -36,5 +38,10 @@ public class EnemyShoot : MonoBehaviour
         GameObject bullet = Instantiate(BulletPrefab, transform.position, Quaternion.identity);
         BulletMovement bulletMovement = bullet.GetComponent<BulletMovement>();
         bulletMovement.Init(-1f, stats.getDamage(), bulletTag, gameObject.tag);
+
+        if (enemyAudio != null)
+        {
+            enemyAudio.PlayShoot();
+        }
     }
 }

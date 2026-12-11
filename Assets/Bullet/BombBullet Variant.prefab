@@ -107,8 +107,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombMovement
   speed: 6
-  explosionRadius: 10
+  explosionRadius: 5
   explosionDuration: 0.5
+  explosionHoldDuration: 0.1
 --- !u!58 &801349955623538038
 CircleCollider2D:
   m_ObjectHideFlags: 0

@@ -9,6 +9,12 @@ public class OnPickUp : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
+            PlayerAudio playerAudio = collision.GetComponentInChildren<PlayerAudio>();
+            if (playerAudio != null)
+            {
+                playerAudio.PlayPickup(itemEffect.PickupClip);
+            }
+
             itemEffect.Apply(collision.gameObject);
             Destroy(gameObject);
         }

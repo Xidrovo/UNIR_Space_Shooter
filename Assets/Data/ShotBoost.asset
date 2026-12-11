@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b19fdabd696797f4ebdc36c0b519ab51, type: 3}
   m_Name: ShotBoost
   m_EditorClassIdentifier: Assembly-CSharp::ShotBoost
+  pickupClip: {fileID: 8300000, guid: a02af42ed3564a04e819966a4e7023a9, type: 3}
   boostAmount: 0.1
   playerData: {fileID: 11400000, guid: d85da45fc66ccdd45bdddbb6909f8172, type: 2}
+  lootPorcentageValue: 0.4

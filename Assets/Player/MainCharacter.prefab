@@ -113,6 +113,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamage
   playerData: {fileID: 11400000, guid: d85da45fc66ccdd45bdddbb6909f8172, type: 2}
+  audioShot: {fileID: 0}
 --- !u!114 &4768273882648756559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271,9 +272,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAudio
   shootClip: {fileID: 8300000, guid: 5c44978b59491894fb6c3d5e3b2c3a47, type: 3}
-  dashClip: {fileID: 0}
+  dashClip: {fileID: 8300000, guid: 69debf3b1e748ff479a5a91ece71e722, type: 3}
   bombClip: {fileID: 0}
-  hitClip: {fileID: 0}
+  hitClip: {fileID: 8300000, guid: 0dd86e9cac3fd084981afbbfbfc86b3b, type: 3}
 --- !u!1 &3310833869783532279
 GameObject:
   m_ObjectHideFlags: 0

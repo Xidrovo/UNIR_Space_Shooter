@@ -9,11 +9,13 @@ public class EnemyStats : MonoBehaviour
     [SerializeField] private GameObject[] spawnItemPrefabs;
     [SerializeField] private PlayerDataSO playerData;
     private Rigidbody2D rb;
+    private EnemyAudio enemyAudio;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        enemyAudio = GetComponent<EnemyAudio>();
         rb.bodyType = RigidbodyType2D.Kinematic;
     }
 
@@ -35,9 +37,18 @@ public class EnemyStats : MonoBehaviour
             health--;
             if (health <= 0)
             {
+                if (enemyAudio != null)
+                {
+                    enemyAudio.PlayDeath();
+                }
+
                 spawnItem();
                 playerData.AddScore(points);
                 Destroy(gameObject);
+            }
+            else if (enemyAudio != null)
+            {
+                enemyAudio.PlayHit();
             }
         }
     }
