@@ -53,12 +53,12 @@ public class Movement : MonoBehaviour
 
     private void OnDashUp(InputAction.CallbackContext context)
     {
-        ability.dashUp();
+        ability.dashUp(playerAudio);
     }
 
     private void OnDashDown(InputAction.CallbackContext context)
     {
-        ability.dashDown();
+        ability.dashDown(playerAudio);
     }
 
     private void OnShotStarted(InputAction.CallbackContext context)

@@ -120,7 +120,12 @@ public class PlayerDataSO : ScriptableObject
         return invulnerabilityTime;
     }
 
-    public void isVictoryAchieved()
+    public bool isVictoryAchieved()
+    {
+        return isVictory;
+    }
+
+    public void AchieveVictory()
     {
         isVictory = true;
     }

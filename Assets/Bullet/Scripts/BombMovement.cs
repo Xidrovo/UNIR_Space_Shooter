@@ -38,7 +38,8 @@ public class BombMovement : MonoBehaviour
             || other.CompareTag(ownerTag)
             || other.CompareTag("PlayerBullet")
             || other.CompareTag("EnemyBullet")
-            || other.CompareTag("Bomb"))
+            || other.CompareTag("Bomb")
+            || other.CompareTag("BossWaker"))
         {
             return;
         }

@@ -7,6 +7,7 @@ public class EnemyStats : MonoBehaviour
     [SerializeField] private int damage = 1;
     [SerializeField] private int points = 10;
     [SerializeField] private bool isEnemyBoss = false;
+    public bool IsEnemyBoss => isEnemyBoss;
 
     [SerializeField] private GameObject[] spawnItemPrefabs;
     [SerializeField] private PlayerDataSO playerData;
@@ -48,6 +49,7 @@ public class EnemyStats : MonoBehaviour
                 playerData.AddScore(points);
                 if (isEnemyBoss)
                 {
+                    playerData.AchieveVictory();
                     SceneManager.LoadScene("GameOver");
                 }
                 Destroy(gameObject);

@@ -10,6 +10,7 @@ TagManager:
   - HorizontalBoundary
   - BottomLimit
   - Bomb
+  - BossWaker
   layers:
   - Default
   - TransparentFX

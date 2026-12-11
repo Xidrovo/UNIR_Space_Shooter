@@ -29,9 +29,11 @@ public class Ability : MonoBehaviour
         acceleration = newAcceleration;
     }
 
-    public void dashUp()
+    public void dashUp(PlayerAudio playerAudio = null)
     {
         if (shouldAccelerate) return;
+
+        if (playerAudio != null) playerAudio.PlayDash();
 
         shouldAccelerate = true;
         acelerate = true;
@@ -39,9 +41,11 @@ public class Ability : MonoBehaviour
         StartCoroutine(DashRoutine());
     }
 
-    public void dashDown()
+    public void dashDown(PlayerAudio playerAudio = null)
     {
         if (shouldAccelerate) return;
+
+        if (playerAudio != null) playerAudio.PlayDash();
         
         shouldAccelerate = true;
         acelerate = false;
